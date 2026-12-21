@@ -8814,8 +8814,14 @@ html:root[data-office-glass="on"] body #app .bank-chip-logo{position:absolute!im
   :is(.auth-submit,.auth-password-wrap) {border-radius:16px!important}
   .reel-chart .chart-details {border-top:1px solid var(--line);padding-top:7px}
   @media(min-width:851px) {
-    .glass-top {grid-template-columns:minmax(0,1.18fr) repeat(3,minmax(0,1fr))!important}
     .glass-stat:first-child strong {font-size:clamp(29px,2.6vw,42px)!important}
+  }
+  @media(min-width:1100px) {
+    .glass-top {grid-template-columns:minmax(0,1.18fr) repeat(4,minmax(0,1fr))!important}
+  }
+  @media(max-width:1099px) {
+    .glass-top {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .glass-stat-esp {grid-column:1/-1}
   }
   @media(min-width:770px) {
     .settings-grid:has(#perPage) {grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -10588,7 +10594,8 @@ function home(){
  html+=`<div class="glass-top"><button class="glass glass-stat" data-page="profit"><span>Чистая прибыль LP</span><strong data-home-net>${cVal(result.monthly?result.net:inc.total,true)}</strong><small>Доход LP + ЕСП − расходы</small><i aria-hidden="true">${icon('trend')}</i></button>
  <button class="glass glass-stat" data-lp-income><span>Выполнено и оплачено LP</span><strong>${cVal(inc.lp,true)}</strong><small>По дате статуса</small><i aria-hidden="true">${icon('plan')}</i></button>
  <button class="glass glass-stat" data-finance-stage="workLp"><span>В работе задача у СП</span><strong>${cVal(all.workLp,true)}</strong><small>${number(all.workLpCount)} задач · за всё время</small><i aria-hidden="true">${icon('users')}</i></button>
- <button class="glass glass-stat" data-page="finance"><span>Доход LP + ЕСП</span><strong>${cVal(inc.total,true)}</strong><small>${h(periodName())}</small><i aria-hidden="true">${icon('finance')}</i></button></div>
+ <button class="glass glass-stat" data-page="finance"><span>Доход LP + ЕСП</span><strong>${cVal(inc.total,true)}</strong><small>${h(periodName())}</small><i aria-hidden="true">${icon('finance')}</i></button>
+ <button class="glass glass-stat glass-stat-esp" data-page="finance"><span>ЕСП нам заплатил</span><strong data-home-esp>${cVal(inc.totalEsp,true)}</strong><small>${h(periodName())}</small><i aria-hidden="true">${icon('profit')}</i></button></div>
  <div class="reel-dashboard"><section class="glass card reel-chart"><h2>Поступление заявок</h2><p class="muted">Создано за ${h(periodName())}</p>${graph}</section>
  <div class="reel-side"><div class="reel-side-stats"><button class="glass card reel-side-card" data-open-table><span>Открытые заявки</span><strong>${cVal(a.open)}</strong><small>Всего ${number(a.total)} · выполнено ${number(a.done)}</small></button>
  <button class="glass card reel-side-card" data-open-profit-month="${prev}"><span>Предыдущий месяц</span><strong data-previous-net>${cVal(prevNet,true)}</strong><small>${h(monthLabel(prev))}</small></button></div>
