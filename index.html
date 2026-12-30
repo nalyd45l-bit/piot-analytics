@@ -12133,7 +12133,31 @@ document.addEventListener('click',event=>{
     box-shadow:inset 1px 2px 2px #fff,inset -1px -2px 3px #ffffffbd,inset 0 -4px 6px #728aaa42,0 3px 7px #44597624!important;
   }
   [data-lens]:is(.active,.primary,.auth-submit,button:hover){background:linear-gradient(135deg,#fff9,#98c6ff70)!important}
-  [data-lens]:is(dialog,.advanced,.sidebar[data-expanded=true],.period-picker){background-color:#edf4ffff!important}
+  [data-lens]:is(dialog,.advanced){background-color:#edf4ffff!important}
+  #sectionPanel[data-expanded=true] .nav-label{
+    opacity:1!important;visibility:visible!important;transform:none!important;
+    color:#142741!important;-webkit-text-fill-color:#142741!important;
+    font-size:14px!important;font-weight:650!important;transition:none!important
+  }
+  #sectionPanel .navbtn:not(.active):not(:hover){
+    background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+    backdrop-filter:none!important
+  }
+  #sectionPanel .navbtn.active{
+    background:linear-gradient(120deg,#ffffffca,#97c6ff8c)!important;
+    box-shadow:inset 3px 0 #497fbc,inset 0 1px white,0 3px 8px #38587922!important
+  }
+  #sectionPanel,.brandbar[data-lens],.pagebar[data-lens],.period-picker[data-lens],.global-filterbar[data-lens]{
+    background:radial-gradient(ellipse 32% 85% at var(--edge-x,18%) -22%,#fff,transparent),
+      linear-gradient(118deg,#ffffff73,transparent 24%,#ffffff57 32%,transparent 42%,#b5d3f72e 74%,#ffffff70)!important;
+    border:1px solid #ffffffdf!important;
+    box-shadow:inset 0 2px 2px white,inset 2px 0 3px #fff9,inset -2px -3px 4px #fffe,
+      inset 0 0 0 4px #6882a22b,inset 0 -9px 10px -6px #506f995e,
+      0 1px 1px #54709355,0 8px 19px -8px #30496961!important;
+    backdrop-filter:var(--lens-filter,saturate(140%)) contrast(112%)!important
+  }
+  #sectionPanel[data-expanded=true]{background-color:#edf5ffc9!important}
+  @media(max-width:650px){#sectionPanel[data-expanded=true]{background-color:#edf5fffa!important}}
   @media(prefers-reduced-transparency:reduce){[data-lens]{background:#edf3fa!important;backdrop-filter:none!important}}
 }
 </style>
