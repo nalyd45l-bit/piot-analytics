@@ -8300,7 +8300,7 @@ html:root[data-office-glass="on"] body #app .glass-stat i .ico{width:14px!import
 html:root[data-office-glass="on"] body #app .bank-trend-glyph .ico{width:18px!important;height:18px!important;stroke:#f3bc83!important}
 html:root[data-office-glass="on"] body #app .bank-logo-tile{position:relative!important;overflow:hidden!important;display:inline-flex!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important}
 html:root[data-office-glass="on"] body #app .bank-chip-logo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;padding:5px!important;background:white!important}
-</style><style>@layer lpFinish, lpInterior, lpSingle, lpClear, lpOptics, lpMaterial;</style>
+</style><style>@layer silverCard, lpFinish, lpInterior, lpSingle, lpClear, lpOptics, lpMaterial;</style>
 <style id="lp-material">
 /* One presentation layer for the original skin, office media and all three saved themes. */
 @layer lpMaterial {
@@ -9185,12 +9185,12 @@ function react(e){
 for(const type of ['pointermove','click'])window.addEventListener(type,react)
 </script></html>
 "></iframe></div>
-<style>html:root #lpOfficeBackdrop::after{background:rgb(21 29 43 / 8%)!important}
-html:root[data-office-glass] #pinScreen .auth-card,
-html:root[data-office-glass] #app :is(.glass,.hero,.sidebar,.pagebar,.global-filterbar,.brandbar,.lp-panel,.profit-hero,.hero-metric,.profit-calculator,.payment-conversion-panel,.plan-result){
+<style>@layer silverCard {#lpOfficeBackdrop::after{background:rgb(21 29 43 / 6%)!important}
+#pinScreen#pinScreen .auth-card,
+#app#app :is(.glass,.hero,.sidebar,.pagebar,.global-filterbar,.brandbar,.lp-panel,.profit-hero,.hero-metric,.profit-calculator,.payment-conversion-panel,.plan-result){
 background:linear-gradient(135deg,#455263cb,#20293ac7)!important;
 box-shadow:inset 0 1px 1px #fff9,0 16px 42px #23345223!important}
-@media(min-width:950px){html:root #pinScreen .auth-card{translate:-22vw 0}}
+@media(min-width:950px){html:root #pinScreen .auth-card{translate:-22vw 0}}}
 </style>
 <!-- ===== ПИН-КОД ЭКРАН ===== -->
 <div id="pinScreen" role="main" aria-label="Вход в Life Pay">
