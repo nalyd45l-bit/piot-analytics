@@ -9108,7 +9108,13 @@ canvas{position:absolute;width:100%;height:100%}
  box-shadow:inset 2px 3px 2px white,inset -2px -2px 2px #5e687a99,inset 0 0 0 4px #ffffff55,1px 2px 0 #737983,2px 4px 1px white,3px 5px 2px #59616c77,0 28px 55px #444c5c18}
  .card:before{content:'';position:absolute;inset:2px;border-radius:inherit;border:1px solid #fff9}
  .route:nth-child(3){top:54%;transform:rotate(-17deg);opacity:.74}
- .chip{box-shadow:inset 1px 1px 2px white,0 1px 1px #fff}
+ .chip{top:31%;left:10%;width:14%;border:1px solid #595c62;background:repeating-linear-gradient(0deg,#fff3 0 1px,transparent 1px 3px),linear-gradient(130deg,#98999e,#fff 28%,#b5b6b9 55%,#fdfdfa 78%,#97999e);box-shadow:inset 1px 1px 2px white,0 1px 1px #fff}
+ .chip:before,.chip:after{display:none}
+ .chip svg{width:100%;height:100%;display:block}
+ .contact{position:absolute;left:26%;top:34%;width:5%;opacity:.73}
+ .card:before{background:linear-gradient(123deg,#ffffff91,transparent 25%,transparent 55%,#fff4 59%,transparent 75%),linear-gradient(165deg,transparent 63%,#fff6 64%,#ffffff0a 69%);box-shadow:inset 0 0 3px 1px #fff,inset -2px -3px 2px #52607970}
+ .card{outline:1px solid #636c7a99;filter:drop-shadow(2px 3px 0 #fefeff) drop-shadow(1px 1px 0 #616977)}
+ .card img{width:29%;opacity:.94}
  .chip:before{border-color:#676c74;box-shadow:0 6px 0 -5px #555}
  @media(min-width:950px){.card-stage,.shadow{left:73%}.card-stage{width:min(43vw,85vh)}}
  </style>
@@ -9144,7 +9150,7 @@ function render(now){
   x+=(tx-x)*dt*5
   y+=(ty-y)*dt*5
   kick*=Math.exp(-dt*3)
-  card.style.transform='translateY('+Math.sin(time)*7+'px) rotateZ(-7deg) rotateY('+(-14+x*7+kick*10)+'deg) rotateX('+(17-y*7+Math.sin(time*.7)*2)+'deg)'
+  card.style.transform='translateY('+Math.sin(time)*7+'px) rotateZ(-7deg) rotateY('+(-18+x*7+kick*10)+'deg) rotateX('+(-19-y*7+Math.sin(time*.7)*2)+'deg)'
   card.style.setProperty('--light',45+x*35+'%')
   ctx.clearRect(0,0,960,605)
   for(const d of drops){
@@ -9165,6 +9171,8 @@ function render(now){
   }
   if(!reduced.matches&amp;&amp;!document.hidden)frame=requestAnimationFrame(render)
 }
+card.querySelector('.chip').innerHTML=`<svg viewBox='0 0 100 80' fill='none' stroke='#53555b' stroke-width='1.25'><path d='M34 0L42 12V19Q31 20 31 30V50Q31 60 41 61V68L34 80M66 0L58 12V19Q69 20 69 30V50Q69 60 59 61V68L66 80M42 19H58M41 61H59M0 20H35M0 40H31M0 60H35M100 20H65M100 40H69M100 60H65'/></svg>`
+card.insertAdjacentHTML('beforeend',`<svg class='contact' viewBox='0 0 36 44' fill='none' stroke='#525965' stroke-width='3' stroke-linecap='round'><path d='M4 16Q8 22 4 28M11 12Q18 22 11 32M18 8Q28 22 18 36M25 4Q38 22 25 40'/></svg>`)
 function restart(){cancelAnimationFrame(frame);render(performance.now())}
 reduced.onchange=restart
 document.onvisibilitychange=restart
@@ -9188,9 +9196,27 @@ for(const type of ['pointermove','click'])window.addEventListener(type,react)
 <style>@layer silverCard {#lpOfficeBackdrop::after{background:rgb(21 29 43 / 6%)!important}
 #pinScreen#pinScreen .auth-card,
 #app#app :is(.glass,.hero,.sidebar,.pagebar,.global-filterbar,.brandbar,.lp-panel,.profit-hero,.hero-metric,.profit-calculator,.payment-conversion-panel,.plan-result){
-background:linear-gradient(135deg,#455263cb,#20293ac7)!important;
-box-shadow:inset 0 1px 1px #fff9,0 16px 42px #23345223!important}
-@media(min-width:950px){html:root #pinScreen .auth-card{translate:-22vw 0}}}
+background:radial-gradient(ellipse 75% 55% at var(--edge-x,10%) 0%,#ffffff66,transparent),linear-gradient(130deg,#ffffff70,#ffffff26 55%,#f8fbff65)!important;
+border:1px solid #ffffffcf!important;
+box-shadow:inset 1px 2px 2px white,inset -1px -2px 3px #8997aa38,0 1px 2px #40557222,0 12px 30px -14px #41537344!important;
+backdrop-filter:saturate(115%) brightness(1.035)!important}
+:is(#app,#pinScreen,dialog) :where(*){color:#1c2b43!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+:is(#app,#pinScreen) :is(small,.pin-sub,.muted,.sub,label){color:#44546b!important}
+:is(#app,#pinScreen) :is(button,input,select,textarea,.auth-password-wrap,.month-wrap,.pill,.auth-brand-sticker,.mobile-brand,.rail-brand,.plan-result-grid>*,.lp-background-settings,th){
+background:linear-gradient(135deg,#ffffff85,#f8fbff40)!important;border-color:#ffffffcf!important;box-shadow:inset 0 1px white,0 2px 6px #30476014!important}
+:is(#app,#pinScreen) :is(.auth-submit,.btn.primary,.navbtn.active,button:hover){background:linear-gradient(120deg,#effaff,#c7dcf8aa)!important;box-shadow:inset 0 1px white,0 4px 12px #38587925!important}
+:is(#app,#pinScreen) input::placeholder{color:#526580!important;-webkit-text-fill-color:#526580!important;opacity:1!important;text-shadow:none!important}
+body:has(#app:not([hidden]):not([style*="display: none"])) #lpOfficeBackdrop iframe{opacity:.42}
+#lpOfficeBackdrop#lpOfficeBackdrop{background:#e2e8f1!important}
+#lpOfficeBackdrop iframe{transition:opacity .6s ease}
+body:has(#pinScreen:not([hidden]):not([style*="display: none"])) #lpOfficeBackdrop iframe{opacity:1}
+:is(#app,#pinScreen) :is(.auth-brand-sticker,.mobile-brand,.rail-brand,.sidebar-lifepay-wrap) img{filter:brightness(.2)!important}
+#app svg text{fill:#34435c!important;stroke:none!important;filter:none!important}
+#app :is(.sidebar[data-expanded=true],.advanced,.period-picker,option),dialog{background:#edf3fbf7!important}
+#app .sidebar{background-color:#edf3fb9c!important}
+#pinScreen .auth-card{margin-inline:auto!important}
+@media(min-width:950px){html:root #pinScreen .auth-card{position:absolute!important;left:clamp(28px,10vw,300px)!important;translate:none!important}}
+}
 </style>
 <!-- ===== ПИН-КОД ЭКРАН ===== -->
 <div id="pinScreen" role="main" aria-label="Вход в Life Pay">
