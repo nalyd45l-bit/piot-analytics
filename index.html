@@ -8300,7 +8300,7 @@ html:root[data-office-glass="on"] body #app .glass-stat i .ico{width:14px!import
 html:root[data-office-glass="on"] body #app .bank-trend-glyph .ico{width:18px!important;height:18px!important;stroke:#f3bc83!important}
 html:root[data-office-glass="on"] body #app .bank-logo-tile{position:relative!important;overflow:hidden!important;display:inline-flex!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important}
 html:root[data-office-glass="on"] body #app .bank-chip-logo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;padding:5px!important;background:white!important}
-</style><style>@layer silverCard, lpFinish, lpInterior, lpSingle, lpClear, lpOptics, lpMaterial;</style>
+</style><style>@layer liquidLens, silverCard, lpFinish, lpInterior, lpSingle, lpClear, lpOptics, lpMaterial;</style>
 <style id="lp-material">
 /* One presentation layer for the original skin, office media and all three saved themes. */
 @layer lpMaterial {
@@ -12115,6 +12115,90 @@ document.addEventListener('click',event=>{
   document.addEventListener('scroll',clear,{capture:true,passive:true});
   window.addEventListener('blur',clear);
   enabled.addEventListener('change',clear);
+})();
+</script>
+<style>
+@layer liquidLens {
+  [data-lens] {
+    background:radial-gradient(ellipse 42% 18px at var(--edge-x,22%) 0%,#ffffffae,transparent),
+      linear-gradient(118deg,#ffffff54,#ffffff12 45%,#bed3f220 72%,#ffffff57)!important;
+    border:1px solid #ffffffdf!important;
+    box-shadow:inset 1px 2px 2px white,inset -1px -2px 3px #ffffffda,
+      inset 0 0 0 3px #849cb333,inset 0 -6px 9px -5px #566e925e,
+      inset 0 8px 14px -10px white,0 1px 2px #3a516637,0 10px 24px -11px #233f6561!important;
+    -webkit-backdrop-filter:saturate(130%) contrast(106%)!important;
+    backdrop-filter:var(--lens-filter,saturate(130%)) contrast(106%)!important;
+  }
+  [data-lens]:is(button,input,select,.pill,.month-wrap,.auth-password-wrap){
+    box-shadow:inset 1px 2px 2px #fff,inset -1px -2px 3px #ffffffbd,inset 0 -4px 6px #728aaa42,0 3px 7px #44597624!important;
+  }
+  [data-lens]:is(.active,.primary,.auth-submit,button:hover){background:linear-gradient(135deg,#fff9,#98c6ff70)!important}
+  [data-lens]:is(dialog,.advanced,.sidebar[data-expanded=true],.period-picker){background-color:#edf4ffff!important}
+  @media(prefers-reduced-transparency:reduce){[data-lens]{background:#edf3fa!important;backdrop-filter:none!important}}
+}
+</style>
+<script>
+(()=>{
+  const targets='.glass,.hero,.hero-metric,.lp-panel,.profit-hero,.profit-calculator,.bank-premium-intro,.plan-result,.payment-conversion-panel,.period-picker,.global-filterbar,.pagebar,.sidebar,.table-toolbar,.auth-card,.auth-brand-sticker,.mobile-brand,.lp-background-settings,dialog,.brandbar,.month-wrap,.auth-password-wrap,.pill,.plan-result-grid>*,button:not(.switch),input:not([type=checkbox],[type=range],[type=radio]),select,textarea';
+  const ns='http://www.w3.org/2000/svg';
+  const defs=document.createElementNS(ns,'svg');
+  defs.style.cssText='position:absolute;width:0;height:0;pointer-events:none';
+  defs.setAttribute('aria-hidden','true');
+  document.body.append(defs);
+  const filters=new Map();
+  function lens(ratio,small){
+    const key='rim'+ratio+(small?'s':'l');
+    if(filters.has(key))return filters.get(key);
+    const canvas=document.createElement('canvas');
+    const w=canvas.width=ratio*12,h=canvas.height=96;
+    const ctx=canvas.getContext('2d'), pixels=ctx.createImageData(w,h);
+    const radius=Math.min(w/2,small?42:19);
+    // Signed distance to a rounded rectangle. Only its curved rim bends the light.
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const dx=x+.5-w/2,dy=y+.5-h/2;
+      const u=Math.abs(dx)-w/2+radius,v=Math.abs(dy)-h/2+radius;
+      const length=Math.hypot(Math.max(0,u),Math.max(0,v));
+      const distance=radius-length-Math.min(0,Math.max(u,v));
+      const t=Math.max(0,Math.min(1,distance/(small?24:11)));
+      const bend=118*Math.sin(Math.PI*t)*(1-t*.55);
+      const i=4*(y*w+x);
+      pixels.data[i]=128-Math.sign(dx)*bend*(length?Math.max(u,0)/length:Number(u>v));
+      pixels.data[i+1]=128-Math.sign(dy)*bend*(length?Math.max(v,0)/length:Number(v>=u));
+      pixels.data[i+3]=255;
+    }
+    ctx.putImageData(pixels,0,0);
+    const filter=document.createElementNS(ns,'filter');
+    filter.id=key;
+    filter.setAttribute('color-interpolation-filters','sRGB');
+    filter.innerHTML='<feImage x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="rim" href="'+canvas.toDataURL()+'"/><feDisplacementMap in="SourceGraphic" in2="rim" scale="'+(small?14:38)+'" xChannelSelector="R" yChannelSelector="G"/>';
+    for(const attr of ['x','y','width','height'])filter.setAttribute(attr,attr.length===1?'0%':'100%');
+    defs.append(filter);
+    const value='url(#'+key+') saturate(125%)';
+    filters.set(key,value);
+    return value;
+  }
+  const resize=new ResizeObserver(entries=>{
+    for(const {target,borderBoxSize} of entries){
+      const box=borderBoxSize?.[0];
+      if(!box?.blockSize||!box.inlineSize)continue;
+      const ratio=Math.max(1,Math.min(96,Math.round(8*box.inlineSize/box.blockSize)));
+      if(window.chrome && box.blockSize>=32)target.style.setProperty('--lens-filter',lens(ratio,box.blockSize<85));
+    }
+  });
+  function bind(node){
+    if(node.nodeType!==1)return;
+    const list=[...node.querySelectorAll(targets)];
+    if(node.matches(targets))list.push(node);
+    for(const item of list){
+      if(item.hasAttribute('data-lens'))continue;
+      item.setAttribute('data-lens','');
+      resize.observe(item);
+    }
+  }
+  bind(document.body);
+  new MutationObserver(changes=>{
+    for(const change of changes)change.addedNodes.forEach(bind);
+  }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
